@@ -10,7 +10,7 @@
   <a href="LICENSE">MIT License</a>
 </p>
 
-![Kinect Advanced Recorder](docs/images/app.png)
+![Kinect Advanced Recorder](docs/images/App-Screenshot.png)
 
 ## Features
 
