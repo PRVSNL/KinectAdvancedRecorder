@@ -1,0 +1,10 @@
+build-win/
+build-linux/
+*.o
+*.xef
+*.xrf
+*.zip
+ffmpeg.exe
+.vscode/
+# replaced by README.md
+/README.txt
