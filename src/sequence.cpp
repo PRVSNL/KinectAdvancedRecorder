@@ -100,22 +100,123 @@ scene.frame_start, scene.frame_end = START, START + COUNT - 1
 scene.frame_set(START)
 print("Loaded", COUNT, "point clouds from", FOLDER)
 )PY";
-std::string CloudWriter::frame(int n) const { char b[24]; snprintf(b, 24, "_%05d.ply", n); return dir_ + (dir_.find('\\') != std::string::npos ? "\\" : "/") + name_ + b; }
-bool CloudWriter::start(const std::string& d, const std::string& n, int fps, int count, int axis, std::string& err) {
-    if (on_) return false; if (!plat::makeDir(d)) { err = "Could not create a folder there."; return false; } dir_ = d; name_ = n; fps_ = fps; axis_ = axis; next_ = 1; fail_ = false; end_ = false; q_.clear();
-    writeScript(count); if (fail_) { err = "Could not write to that folder."; return false; } on_ = true; for (int i = 0; i < 3; i++) th_.emplace_back([this] { loop(); }); return true;
+
+std::string CloudWriter::frame(int n) const {
+    char b[24];
+    snprintf(b, 24, "_%05d.ply", n);
+    return dir_ + (dir_.find('\\') != std::string::npos ? "\\" : "/") + name_ + b;
 }
+
+bool CloudWriter::start(const std::string& d, const std::string& n, int fps, int count, int axis,
+                        std::string& err) {
+    if (on_) {
+        return false;
+    }
+    if (!plat::makeDir(d)) {
+        err = "Could not create a folder there.";
+        return false;
+    }
+    dir_ = d;
+    name_ = n;
+    fps_ = fps;
+    axis_ = axis;
+    next_ = 1;
+    fail_ = false;
+    end_ = false;
+    q_.clear();
+    writeScript(count);
+    if (fail_) {
+        err = "Could not write to that folder.";
+        return false;
+    }
+    on_ = true;
+    for (int i = 0; i < 3; i++) {
+        th_.emplace_back([this] { loop(); });
+    }
+    return true;
+}
+
 void CloudWriter::writeScript(int count) {
-    std::string s = SCRIPT; auto put = [&](const char* k, const std::string& v) { size_t i; while ((i = s.find(k)) != std::string::npos) s.replace(i, strlen(k), v); }; put("@FPS@", std::to_string(fps_)); put("@COUNT@", std::to_string(count)); put("@NAME@", name_); put("@DIR@", dir_);
-    script_ = dir_ + (dir_.find('\\') != std::string::npos ? "\\" : "/") + "load_in_blender.py"; if (!plat::writeFile(script_, s.data(), s.size())) fail_ = true;
-}
-void CloudWriter::add(std::vector<Renderer::CloudPoint>&& v) { std::unique_lock<std::mutex> l(mx_); cv_.wait(l, [&] { return q_.size() < 6 || fail_; }); q_.emplace_back(next_++, std::move(v)); cv_.notify_all(); }
-void CloudWriter::loop() {
-    for (;;) {
-        std::pair<int, std::vector<Renderer::CloudPoint>> j; { std::unique_lock<std::mutex> l(mx_); cv_.wait(l, [&] { return end_ || !q_.empty(); }); if (q_.empty()) return; j = std::move(q_.front()); q_.pop_front(); } cv_.notify_all(); if (fail_) continue;
-        char h[400]; int k = snprintf(h, 400, "ply\nformat binary_little_endian 1.0\ncomment " APP_NAME " " APP_VERSION ", metres, %s up, frame %d at %d fps\nelement vertex %zu\nproperty float x\nproperty float y\nproperty float z\nproperty uchar red\nproperty uchar green\nproperty uchar blue\nend_header\n", axis_ ? "Y" : "Z", j.first, fps_, j.second.size());
-        std::vector<uint8_t> b(k + j.second.size() * 15); memcpy(b.data(), h, k); uint8_t* o = b.data() + k; for (auto& p : j.second) { const float v[3] = { p.x, axis_ ? p.y : p.z, axis_ ? -p.z : p.y }; memcpy(o, v, 12); o[12] = p.r; o[13] = p.g; o[14] = p.b; o += 15; }
-        if (!plat::writeFile(frame(j.first), b.data(), b.size())) fail_ = true;
+    std::string s = SCRIPT;
+    auto put = [&](const char* k, const std::string& v) {
+        size_t i;
+        while ((i = s.find(k)) != std::string::npos) {
+            s.replace(i, strlen(k), v);
+        }
+    };
+    put("@FPS@", std::to_string(fps_));
+    put("@COUNT@", std::to_string(count));
+    put("@NAME@", name_);
+    put("@DIR@", dir_);
+    script_ = dir_ + (dir_.find('\\') != std::string::npos ? "\\" : "/") + "load_in_blender.py";
+    if (!plat::writeFile(script_, s.data(), s.size())) {
+        fail_ = true;
     }
 }
-bool CloudWriter::finish(int count) { if (!on_) return false; { std::lock_guard<std::mutex> l(mx_); end_ = true; } cv_.notify_all(); for (auto& t : th_) t.join(); th_.clear(); on_ = false; if (count > 0) writeScript(count); return !fail_; }
+
+void CloudWriter::add(std::vector<Renderer::CloudPoint>&& v) {
+    std::unique_lock<std::mutex> l(mx_);
+    cv_.wait(l, [&] { return q_.size() < 6 || fail_; });
+    q_.emplace_back(next_++, std::move(v));
+    cv_.notify_all();
+}
+
+void CloudWriter::loop() {
+    for (;;) {
+        std::pair<int, std::vector<Renderer::CloudPoint>> j;
+        {
+            std::unique_lock<std::mutex> l(mx_);
+            cv_.wait(l, [&] { return end_ || !q_.empty(); });
+            if (q_.empty()) {
+                return;
+            }
+            j = std::move(q_.front());
+            q_.pop_front();
+        }
+        cv_.notify_all();
+        if (fail_) {
+            continue;
+        }
+        char h[400];
+        int k = snprintf(h, 400,
+                         "ply\nformat binary_little_endian 1.0\ncomment " APP_NAME " " APP_VERSION
+                         ", metres, %s up, frame %d at %d fps\nelement vertex %zu\nproperty float "
+                         "x\nproperty float y\nproperty float z\nproperty uchar red\nproperty uchar "
+                         "green\nproperty uchar blue\nend_header\n",
+                         axis_ ? "Y" : "Z", j.first, fps_, j.second.size());
+        std::vector<uint8_t> b(k + j.second.size() * 15);
+        memcpy(b.data(), h, k);
+        uint8_t* o = b.data() + k;
+        for (auto& p : j.second) {
+            const float v[3] = { p.x, axis_ ? p.y : p.z, axis_ ? -p.z : p.y };
+            memcpy(o, v, 12);
+            o[12] = p.r;
+            o[13] = p.g;
+            o[14] = p.b;
+            o += 15;
+        }
+        if (!plat::writeFile(frame(j.first), b.data(), b.size())) {
+            fail_ = true;
+        }
+    }
+}
+
+bool CloudWriter::finish(int count) {
+    if (!on_) {
+        return false;
+    }
+    {
+        std::lock_guard<std::mutex> l(mx_);
+        end_ = true;
+    }
+    cv_.notify_all();
+    for (auto& t : th_) {
+        t.join();
+    }
+    th_.clear();
+    on_ = false;
+    if (count > 0) {
+        writeScript(count);
+    }
+    return !fail_;
+}
