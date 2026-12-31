@@ -34,6 +34,8 @@ private:
     std::atomic<bool> ready_{ false };
 };
 
+enum RecordingKind { kVideoFile, kProResFile, kPngFiles };
+
 class Recorder {
 public:
     ~Recorder() {
