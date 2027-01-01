@@ -13,7 +13,7 @@
 1. **Install the Kinect driver.** You can skip this if you only open recordings.
    - Kinect v2 (Xbox One): [Kinect for Windows SDK 2.0](https://www.microsoft.com/en-us/download/details.aspx?id=44561)
    - Kinect 360 (v1): [Kinect for Windows SDK 1.8](https://www.microsoft.com/en-us/download/details.aspx?id=40278)
-2. **Download** `KinectAdvancedRecorder.zip` from the [latest release](../../../releases/latest).
+2. **Download** `KinectAdvancedRecorder-Windows.zip` from the [latest release](../../../releases/latest).
 3. **Unzip the whole folder.** Keep all the files together.
 4. **Run** `KinectAdvancedRecorder.exe`.
 

@@ -14,7 +14,7 @@ as video, pictures, `.xef` files, 3D models or point clouds. It has the same int
 
 ## Install
 
-1. Download `KinectRecorderMac.zip` from the [latest release](../../../releases/latest) and unzip it.
+1. Download `KinectAdvancedRecorder-Mac.zip` from the [latest release](../../../releases/latest) and unzip it.
 2. Open **Terminal**, type `bash ` with a space after it, drag `install.sh` into the window and
    press Return.
 3. It asks whether you want NDI too. Type `y` if you send the view to TouchDesigner, OBS or a phone.
