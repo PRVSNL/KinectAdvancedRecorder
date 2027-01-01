@@ -2,7 +2,7 @@
 
 <h1 align="center">Kinect Advanced Recorder</h1>
 
-<p align="center">View, record and export Kinect point clouds on Windows, in up to 4K.</p>
+<p align="center">View, record and export Kinect point clouds on Windows and Mac, in up to 4K.</p>
 
 <p align="center">
   <a href="../../releases/latest"><b>Download</b></a> ·
@@ -23,7 +23,7 @@
 - **3D scanning** to PLY, OBJ, STL or GLB
 - **NDI output** for TouchDesigner and phones
 - **Frame generation:** 60 to 150 fps from the Kinect's 30
-- **Two Kinects at once** (experimental)
+- **Two Kinects at once** (experimental, Windows only)
 
 | Video export | Background removal | Two Kinects | Settings |
 | :---: | :---: | :---: | :---: |
@@ -31,20 +31,16 @@
 
 ## Installation
 
-1. **Install the Kinect driver.** You can skip this if you only open recordings.
-   - Kinect v2 (Xbox One): [Kinect for Windows SDK 2.0](https://www.microsoft.com/en-us/download/details.aspx?id=44561)
-   - Kinect 360 (v1): [Kinect for Windows SDK 1.8](https://www.microsoft.com/en-us/download/details.aspx?id=40278)
-2. **Download** `KinectAdvancedRecorder.zip` from the [latest release](../../releases/latest).
-3. **Unzip the whole folder.** Keep all the files together.
-4. **Run** `KinectAdvancedRecorder.exe`.
+Each version has its own page with steps and requirements:
 
-The app is not code-signed, so Windows may show a warning. If you downloaded it from this page, choose **More info**, then **Run anyway**.
-
-### What you need
-
-- Windows 10 or 11, 64-bit
-- A graphics card with OpenGL 4.5
-- For live use: a Kinect v2 with its power adapter and a USB 3 port, or a Kinect 360 with its power adapter
+| | Windows | Mac |
+| --- | --- | --- |
+| **Instructions** | [Windows version](windows/README.md) | [Mac version](mac/README.md) |
+| **Computer** | Windows 10 or 11 | Apple Silicon, macOS 12 or newer |
+| **Kinect** | Kinect v2 (Xbox One) or Kinect 360 | Kinect v2 (Xbox One) |
+| **Two Kinects at once** | Yes, experimental | No |
+| **Body tracking** | Yes | Only in recordings made on Windows |
+| **Records `.xef` with** | Microsoft's Kinect SDK | Its own recorder |
 
 ## Quick start
 
@@ -55,20 +51,14 @@ The app is not code-signed, so Windows may show a warning. If you downloaded it 
 
 Everything else is in the [guide](docs/GUIDE.md).
 
-## Two Kinects
+## What is in this project
 
-This is experimental. It only works with **one Kinect v2 and one Kinect 360 together**. Two of the same kind are not supported.
-
-## Build it yourself
-
-On Linux, or in WSL on Windows:
-
-```sh
-sudo apt install g++-mingw-w64-x86-64 libz-mingw-w64-dev
-bash build.sh
-```
-
-This makes `build-win/KinectAdvancedRecorder.exe`. Put `ffmpeg.exe` and `XefRecorder.exe` from the release next to it.
+| Folder | What is in it |
+| --- | --- |
+| [`windows`](windows) | The Windows version |
+| [`mac`](mac) | The Mac version and its installer |
+| [`docs`](docs) | The guide and pictures |
+| [`third_party`](third_party) | Libraries by others, used by both |
 
 ## License
 
