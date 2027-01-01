@@ -13,6 +13,7 @@
 #include "track.h"
 #include "room.h"
 #include "pair.h"
+#include "specks.h"
 #include "sequence.h"
 #include <GLFW/glfw3.h>
 #ifdef _WIN32
@@ -258,6 +259,11 @@ struct App {
     const Frame *learnedFrame = nullptr, *learnedFrame2 = nullptr;
     bool roomFile = false;
 
+    // floating specks (one filter per Kinect)
+    SpeckFilter specks, secondSpecks;
+    bool removeSpecks = false;
+    float speckSize = 4;
+
     // two Kinects
     LiveKinect secondLive;
     XefFile secondRecording;
@@ -439,7 +445,12 @@ struct App {
     // Distance to the nearest real subject, eased from frame to frame so the light does not flicker.
     void measureNearest(const uint8_t* src, bool jump, float& nz);
 
-    const uint8_t* withoutBackground(const Frame& f) { return room.apply(f.data[kDepth], live.is360); }
+    // The depth picture as it is shown: without the background and without floating specks, if those tools
+    // are on. The .xef recording never goes through here.
+    const uint8_t* cleanDepth(const Frame& f) {
+        const uint8_t* d = room.apply(f.data[kDepth], live.is360);
+        return removeSpecks ? specks.apply(d, speckSize, live.is360) : d;
+    }
 
     void showFrame(const FramePtr& f, int i, unsigned k);
 

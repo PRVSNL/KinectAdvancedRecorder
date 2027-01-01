@@ -156,6 +156,7 @@ bool Scanner::start(const ScanSetup& s) {
     org_ = c_ - V3{ size_, size_, size_ } * .5f;
     trunc_ = std::max(4 * cell(), .008f);
     color_ = s.color;
+    still_ = s.still;
     while (glGetError()) {
     }
     auto t = [&](GLenum f) {
@@ -261,7 +262,8 @@ void Scanner::frame(const uint16_t* d, GLuint td, GLuint tc, GLuint tm, bool hc)
     if (state_ != Scanning || !vol_) {
         return;
     }
-    if (used_ > 0) {
+    // When nothing moves there is nothing to line up, and the frames simply average out.
+    if (used_ > 0 && !still_) {
         cur_.fromDepth(d, cal_, .4f, 6);
         predict();
         V3 lo = org_ - V3{ .03f, .03f, .03f }, hi = org_ + V3{ size_ + .03f, size_ + .03f, size_ + .03f };

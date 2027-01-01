@@ -55,6 +55,8 @@ view: one bare wall is not enough. "Hold position" also undoes carrying the Kine
 Fit the blue box around the object, press Start scanning, and walk slowly around it, or turn the
 object with the table outside the box. Finish, then Save 3D model as PLY, OBJ, STL or GLB.
 All open in Blender with File > Import, in metres. Also works on recordings.
+Turn on Nothing moves to scan one side with the Kinect on a stand. It suits flat or plain
+things, such as a wall relief, where normal scanning slips.
 Shiny, black and see-through things scan badly, because the Kinect cannot measure them.
 
 ## NDI (Tools)
@@ -100,6 +102,12 @@ repeats frames, record .xef and export it instead.
 Live: press Learn the empty room and leave the picture; it starts after 5 seconds. Recording:
 Learn from the whole clip. The Kinect must stand still. Raise Margin if bits of wall or floor
 remain. The .xef always keeps everything; what was learned is saved next to it as a .room file.
+
+## Remove specks (Tools)
+
+Removes loose dots that hang in the air, in the view, videos, pictures, NDI, point clouds and 3D
+scans. Raise Speck size to drop bigger clumps, lower it if small things you want to keep
+disappear. The .xef always keeps everything.
 
 ## Point cloud sequence (Tools)
 

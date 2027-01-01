@@ -141,6 +141,9 @@ void App::showSecondFrame(const FramePtr& f, bool jump) {
     secondRoom.margin = room.margin;
     secondRoom.clean = room.clean;
     const uint8_t* d = secondRoom.apply(f->data[kDepth], true);
+    if (removeSpecks) {
+        d = secondSpecks.apply(d, speckSize, true);
+    }
     measureNearest(d, jump, renderer.nearZ2);
     renderer.upload2(*f, d);
     secondFrame = f;

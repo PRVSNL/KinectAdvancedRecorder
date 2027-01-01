@@ -17,6 +17,7 @@ struct ScanSetup {
     float size = .6f, distance = .9f, side = 0, height = 0;
     int detail = 1;
     bool color = true;
+    bool still = false; // neither the Kinect nor the object moves
 };
 
 class Scanner {
@@ -102,7 +103,7 @@ private:
     State state_ = Off;
     int used_ = 0, lost_ = 0;
     Surface cur_, model_;
-    bool color_ = true;
+    bool color_ = true, still_ = false;
     std::thread th_;
     std::atomic<bool> saving_{ false }, ready_{ false };
     std::string res_;

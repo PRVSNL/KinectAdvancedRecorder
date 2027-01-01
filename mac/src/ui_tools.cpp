@@ -21,14 +21,19 @@ void App::scanPanel() {
             TextDisabled("One cell is %.1f mm", scanSetup.size * 1000 / N[scanSetup.detail]);
         }
         checkboxRow("Scan color", &scanSetup.color);
+        checkboxRow("Nothing moves", &scanSetup.still);
+        tooltip("For one side of something, with the Kinect on a stand. Best for flat or plain things, where "
+                "normal scanning slips. Every frame is averaged, so about 4 seconds is enough.");
         BeginDisabled(!can || busy());
         if (accentButton("Start scanning", { -1, fh * 1.25f })) {
             startScan();
         }
         EndDisabled();
-        TextWrapped(can ? "Walk slowly around the object with the Kinect, or turn the object on a table. "
-                          "If you turn the object, raise the box so the table is outside it."
-                        : "Connect a Kinect or open a recording first.");
+        TextWrapped(
+            can && scanSetup.still ? "Keep the Kinect and the object completely still, then press Finish."
+                : can ? "Walk slowly around the object with the Kinect, or turn the object on a table. "
+                        "If you turn the object, raise the box so the table is outside it."
+                      : "Connect a Kinect or open a recording first.");
         PopID();
         return;
     }
@@ -309,6 +314,23 @@ void App::toolsPanel() {
                         ? "A room was learned earlier. If the Kinect has moved since, learn it again."
                         : "Keeps only what was not there before, people and objects. The Kinect must "
                           "stand still. The .xef recording itself keeps everything.");
+        PopID();
+    }
+    if (section(removeSpecks ? "Remove specks (on)###specks" : "Remove specks###specks", removeSpecks)) {
+        PushID("sk");
+        if (checkboxRow("Remove floating specks", &removeSpecks, false)) {
+            redrawCurrentFrame();
+        }
+        BeginDisabled(!removeSpecks);
+        if (numberRow("Speck size", &speckSize, 1, 20, "%.0f cm")) {
+            redrawCurrentFrame();
+        }
+        EndDisabled();
+        tooltip("Anything smaller than this that hangs loose in the air is removed. Lower it if small things "
+                "you want to keep disappear.");
+        TextWrapped(
+            "Cleans up loose dots in the view, videos, pictures, NDI, point clouds and 3D scans. The .xef "
+            "recording itself keeps everything.");
         PopID();
     }
     if (section("Point cloud sequence", exportingClouds)) {

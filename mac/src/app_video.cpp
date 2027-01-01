@@ -231,7 +231,7 @@ bool App::seekForExport(double at, bool first) {
     if (first) {
         renderer.resetTrail();
         if (currentFrame) {
-            measureNearest(withoutBackground(*currentFrame), true, renderer.nearZ);
+            measureNearest(cleanDepth(*currentFrame), true, renderer.nearZ);
         }
     }
     return true;

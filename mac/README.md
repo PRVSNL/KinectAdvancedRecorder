@@ -39,7 +39,7 @@ Recordings and pictures go to `Movies/Kinect Advanced Recorder`, unless you pick
 | Camera | Views, lens, mirror, motion lock (gimbal), follow a spot, camera moves |
 | Accessories | Frustum, floor, cube |
 | Output | MP4, MOV, ProRes and PNG with transparency, up to 4K. Sound, pictures and `.xef` recording |
-| Tools | 3D scan, NDI, background removal, point clouds for Blender, frame generation |
+| Tools | 3D scan, NDI, background removal, speck removal, point clouds for Blender, frame generation |
 | Settings | Second display, color themes, devices, interface size |
 
 ## Shortcuts

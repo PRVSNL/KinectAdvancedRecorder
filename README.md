@@ -18,7 +18,7 @@
 - **Move the camera freely** in 3D, live and in recordings
 - **Video up to 4K** as MP4, MOV or MKV, with sound, encoded on your graphics card
 - **Transparent video** as ProRes 4444 or PNG pictures
-- **Background removal**
+- **Background removal** and cleanup of floating specks
 - **Point clouds for Blender:** every frame as a `.ply` file, with an import script
 - **3D scanning** to PLY, OBJ, STL or GLB
 - **NDI output** for TouchDesigner and phones

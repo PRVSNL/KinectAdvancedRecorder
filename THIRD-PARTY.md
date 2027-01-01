@@ -11,6 +11,13 @@
 
 The built app also contains [zlib](https://zlib.net) (zlib license). The `.xef` layout follows the notes in KinectXEFTools by Isaac Wang (MIT).
 
+## Ideas
+
+No code was taken from these projects, but they deserve the credit:
+
+- **Remove specks** uses the same idea as the radius outlier filter of [Open3D](https://github.com/isl-org/Open3D) (MIT): a point with too few neighbours is a stray.
+- [Kinect Lab](https://github.com/cobanov/kinect-lab) by Mert Cobanov (MIT) inspired this tool and the **Nothing moves** option for 3D scans.
+
 ## In the Windows download
 
 `ffmpeg.exe` is a separate program that the app starts to write video files. It is the unmodified "essentials" build of FFmpeg 9.0.2 from [gyan.dev](https://www.gyan.dev/ffmpeg/builds/), under the **GNU General Public License, version 3**. The license text is in the download as `ffmpeg-LICENSE.txt`. The source code is at [ffmpeg.org](https://ffmpeg.org/download.html), and the libraries built into it are listed at gyan.dev.

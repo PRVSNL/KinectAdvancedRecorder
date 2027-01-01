@@ -48,7 +48,7 @@ void App::showFrame(const FramePtr& f, int i, unsigned k) {
         renderer.resetTrail();
     }
     {
-        const uint8_t* d = withoutBackground(*f);
+        const uint8_t* d = cleanDepth(*f);
         measureNearest(d, jump, renderer.nearZ);
         renderer.upload(*f, d);
     }
@@ -208,7 +208,7 @@ void App::blendTowards(const FramePtr& a, const FramePtr& b, int id) {
         return;
     }
     if (nextIndex != id) {
-        renderer.setNext(*b, withoutBackground(*b));
+        renderer.setNext(*b, cleanDepth(*b));
         nextIndex = id;
         nextFrame = b;
     }
@@ -359,7 +359,7 @@ void App::updateLive() {
         renderer.mix = 0;
     }
     if (f && f.get() != liveShown) {
-        const uint8_t* bd = withoutBackground(*f);
+        const uint8_t* bd = cleanDepth(*f);
         measureNearest(bd, !liveShown, renderer.nearZ);
         liveFrame = f;
         liveShown = f.get();

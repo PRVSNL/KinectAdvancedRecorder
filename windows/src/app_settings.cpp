@@ -345,6 +345,8 @@ void App::forEachSetting(F f) {
     f("seqAxis", cloudAxis);
     f("room.margin", room.margin);
     f("room.clean", room.clean);
+    f("specks", removeSpecks);
+    f("speckSize", speckSize);
     f("pairShow", pairShow);
     f("pairFront", pairFront);
     f("pairPlace", pairPlace);
@@ -370,6 +372,7 @@ void App::forEachSetting(F f) {
     f("scanSet.height", scanSetup.height);
     f("scanSet.detail", scanSetup.detail);
     f("scanSet.color", scanSetup.color);
+    f("scanSet.still", scanSetup.still);
     f("scanLook", scanLook);
     f("scanFmt", scanFormat);
     f("scanSmooth", scanSmoothing);
@@ -419,6 +422,7 @@ void App::limitSettings() {
     cloudAxis = std::max(0, std::min(cloudAxis, 1));
     room.clean = std::max(0, std::min(room.clean, 3));
     room.margin = std::max(1.f, std::min(room.margin, 50.f));
+    speckSize = std::max(1.f, std::min(speckSize, 20.f));
     pairShow = std::max(0, std::min(pairShow, 2));
     pairFront = pairFront != 0;
     pairPlace = std::max(0, std::min(pairPlace, 3));

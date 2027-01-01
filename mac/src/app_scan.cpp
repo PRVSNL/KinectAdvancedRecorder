@@ -7,7 +7,7 @@ void App::scanFrame(const FramePtr& f) {
         return;
     }
     static std::vector<uint16_t> d(DW * DH);
-    memcpy(d.data(), f->data[kDepth], DW * DH * 2);
+    memcpy(d.data(), cleanDepth(*f), DW * DH * 2);
     scanner.frame(d.data(), renderer.depthTex(), renderer.colorTex(), renderer.mapTex(), renderer.hasColor());
 }
 
