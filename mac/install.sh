@@ -94,7 +94,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
     <key>CFBundleIdentifier</key><string>com.prvsnl.kinectadvancedrecorder</string>
     <key>CFBundleName</key><string>Kinect Advanced Recorder</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>1.0</string>
+    <key>CFBundleShortVersionString</key><string>1.0.1</string>
     <key>CFBundleVersion</key><string>1</string>
     <key>CFBundleIconFile</key><string>icon</string>
     <key>NSHighResolutionCapable</key><true/>
